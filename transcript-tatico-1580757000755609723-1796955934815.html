@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🟠┃bacon-zitos-12365 - Transcript</title>
+  <link rel="icon" href="https://cdn.discordapp.com/icons/1224416201984311346/a_243c65d396a0ce072462c881974b408c.gif" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Whitney:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Whitney', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      font-size: 16px;
+      line-height: 1.375;
+    }
+    
+    .discord-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 100%;
+    }
+    
+    .header-bar {
+      background-color: #202225;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #000080;
+      box-shadow: 0 1px 0 rgba(4,4,5,0.2), 0 1.5px 0 rgba(6,6,7,0.05), 0 2px 0 rgba(4,4,5,0.05);
+    }
+    
+    .channel-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .channel-icon {
+      color: #b9bbbe;
+      font-weight: 600;
+      font-size: 20px;
+    }
+    
+    .channel-name {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .guild-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #b9bbbe;
+    }
+    
+    .guild-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+    
+    .messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background-color: #36393f;
+    }
+    
+    .message-group {
+      display: flex;
+      padding: 0.125rem 0;
+      margin-top: 1.0625rem;
+      position: relative;
+    }
+    
+    .message-group:hover {
+      background-color: rgba(4,4,5,0.07);
+    }
+    
+    .avatar-container {
+      width: 40px;
+      height: 40px;
+      margin-right: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      background-color: #5865f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    .message-content-container {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .message-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    
+    .author-name {
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-right: 0.25rem;
+      cursor: pointer;
+    }
+    
+    .author-name:hover {
+      text-decoration: underline;
+    }
+    
+    .bot-tag {
+      background-color: #5865f2;
+      color: #ffffff;
+      font-size: 0.625rem;
+      font-weight: 500;
+      padding: 0.125rem 0.275rem;
+      border-radius: 3px;
+      margin-right: 0.25rem;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-left: 0.25rem;
+    }
+    
+    .message-text {
+      color: #dcddde;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      line-height: 1.375rem;
+      user-select: text;
+    }
+    
+    .mention {
+      background-color: rgba(88, 101, 242, 0.3);
+      color: #dee0fc;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    
+    .mention:hover {
+      background-color: #5865f2;
+      color: #ffffff;
+    }
+    
+    .embed-container {
+      display: flex;
+      margin-top: 8px;
+      max-width: 520px;
+    }
+    
+    .embed {
+      display: flex;
+      background-color: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 0.5rem 1rem 0.5rem 0.75rem;
+      max-width: 100%;
+    }
+    
+    .embed-content {
+      flex: 1;
+    }
+    
+    .embed-title {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    
+    .embed-description {
+      color: #dcddde;
+      font-size: 0.875rem;
+      line-height: 1.125rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .embed-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .embed-field {
+      min-width: 0;
+      font-size: 0.875rem;
+    }
+    
+    .embed-field-name {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    
+    .embed-field-value {
+      color: #dcddde;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .embed-footer {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+    
+    .embed-footer-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    
+    .embed-footer-text {
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .attachment {
+      margin-top: 8px;
+      max-width: 400px;
+    }
+    
+    .attachment img {
+      max-width: 100%;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .attachment-file {
+      background-color: #2f3136;
+      border: 1px solid #202225;
+      border-radius: 4px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    
+    .attachment-file:hover {
+      background-color: #292b2f;
+    }
+    
+    .file-icon {
+      font-size: 24px;
+    }
+    
+    .file-info {
+      flex: 1;
+    }
+    
+    .file-name {
+      color: #00aff4;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    
+    .file-size {
+      color: #b9bbbe;
+      font-size: 0.75rem;
+    }
+    
+    .footer-bar {
+      background-color: #202225;
+      padding: 16px;
+      text-align: center;
+      border-top: 1px solid #000080;
+    }
+    
+    .footer-text {
+      color: #72767d;
+      font-size: 0.75rem;
+    }
+    
+    .footer-link {
+      color: #00aff4;
+      text-decoration: none;
+    }
+    
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: rgba(79, 84, 92, 0.48);
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .divider-text {
+      background-color: #36393f;
+      padding: 0 8px;
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="discord-container">
+    <div class="header-bar">
+      <div class="channel-info">
+        <span class="channel-icon">#</span>
+        <span class="channel-name">🟠┃bacon-zitos-12365</span>
+      </div>
+      <div class="guild-info">
+        <img src="https://cdn.discordapp.com/icons/1224416201984311346/a_243c65d396a0ce072462c881974b408c.gif" alt="Guild Icon" class="guild-icon">
+        <span>SILENT</span>
+      </div>
+    </div>
+    
+    <div class="messages-container">
+      <div class="divider">
+        <span class="divider-text">11 de dezembro de 2026 - 4 mensagens</span>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/1420148325214064680/a_1ea7725c02ff4a5ae8a31dbf3e9aabd8.gif" alt="Silent Assist">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">Silent Assist</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">01:23</span>
+          </div><div class="message-text"><span class="mention">@usuário</span> Bem-vindo(a)!</div>
+          <div class="embed-container">
+            <div class="embed" style="border-left-color: #000080;">
+              <div class="embed-content"><div class="embed-title">🎉 Bem-vindo(a) à Silent!</div><div class="embed-description">Olá &lt;@362000823766745089&gt;, seja muito bem-vindo!
+
+Veja sua &lt;#1225737217687814245&gt; e onde iniciar a &lt;#1224444586382856225&gt;.
+
+**- Baú**
+Os itens que podem ser removidos do baú diariamente são:
+→ 🎒 | 6 mochilas
+→ 💦 | 5 meta
+→ 🪢 | 1 corda
+→ 🪧 | 1 placa
+→ 📱 | 1 celular
+→ 📻 | 1 rádio
+→ 🔑 | 2 lockpick
+→ 👚 | 1 roupa
+→ 🎭 | 1 máscara
+→ 🎟️ | 4 tickets de corrida
+→ 💰 | 100 papelzinho para venda
+→ 🚗 | 2 rastreadores
+→ 🔧 | 3 kit de reparo
+
+Lembre-se! Caso pegue mais itens que o permitido, será retirado da facção e banido da cidade por caixa 2.
+
+**- Obrigações:**
+→ Leia as &lt;#1224417002052128849&gt;.
+→ Estar sempre na rádio 69 (geral).
+→ Estar sempre com a roupa da fac: &lt;#1224500760209788958&gt;.
+→ Sempre que entrar ou sair do Q.G favor trancar o portão.
+→ Respeite todos os membros, somos uma família.
+
+⚔️ **Recrutado por:** &lt;@1400804445314613268&gt;
+
+💪 **Juntos somos mais fortes!**
+Boa sorte e bom jogo! 🚀
+
+---
+*Caso tenha dúvidas, entre em contato com seu recrutador ou a administração.*</div>
+            <div class="embed-footer">
+              <img src="https://cdn.discordapp.com/attachments/1420006918574968862/1420006966075592806/a_243c65d396a0ce072462c881974b408c.gif?ex=6b1c854b&is=6b1b33cb&hm=98d36b34e2dce9ac9e7d5d0a76b9ea8d23b02320bb5b9fee172056595ad655f0&" class="embed-footer-icon">
+              <span class="embed-footer-text">Copyright © Silent - Exclusivo 👑</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/1420148325214064680/a_1ea7725c02ff4a5ae8a31dbf3e9aabd8.gif" alt="Silent Assist">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">Silent Assist</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">01:35</span>
+          </div><div class="message-text"><span class="mention">@usuário</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span></div>
+          <div class="embed-container">
+            <div class="embed" style="border-left-color: #000080;">
+              <div class="embed-content"><div class="embed-title">🎯 Bem-vindo ao Teste Tático!</div><div class="embed-description">Olá! Bem-vindo ao seu ticket de Teste Tático.
+
+**📚 Antes de realizar o teste, estude os seguintes canais:**
+• &lt;#1236050478085832834&gt;
+• &lt;#1399224286576644290&gt;
+
+**⏰ Para agilizar o processo:**
+Informe qual turno e dias seriam melhores para você realizar o teste.
+
+Aguarde o contato de um Tático. Boa sorte! 🍀</div>
+            <div class="embed-footer">
+              <img src="https://cdn.discordapp.com/attachments/1430660158023012465/1452863374991032370/Post_instagram_horario_de_funcionamento_profissional_cinza.png?ex=6b1c14b5&is=6b1ac335&hm=13cc0a202f224e18bf71c6174c20a91b4dcbdbd91de446ead6a99d76dc7b2cec&" class="embed-footer-icon">
+              <span class="embed-footer-text">Copyright © Silent - Exclusivo 👑</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #fee75c;">
+            <img src="https://cdn.discordapp.com/avatars/362000823766745089/753e0ed9a69cd1c1d987a183b3e94dc9.webp" alt="gracia92">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">gracia92</span>
+            
+            <span class="timestamp">01:36</span>
+          </div><div class="message-text">hoje</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">seria melhor  hj</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bar">
+      <div class="footer-text">
+        Transcript gerado pelo Sistema de Teste Tático • 
+        <a href="https://discord.com" class="footer-link" target="_blank">Copyright © Silent - Exclusivo 👑</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
