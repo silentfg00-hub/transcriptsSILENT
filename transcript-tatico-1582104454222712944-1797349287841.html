@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🟠┃shazam-28 - Transcript</title>
+  <link rel="icon" href="https://cdn.discordapp.com/icons/1224416201984311346/a_243c65d396a0ce072462c881974b408c.gif" type="image/png">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Whitney:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Whitney', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #36393f;
+      color: #dcddde;
+      font-size: 16px;
+      line-height: 1.375;
+    }
+    
+    .discord-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-width: 100%;
+    }
+    
+    .header-bar {
+      background-color: #202225;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #000080;
+      box-shadow: 0 1px 0 rgba(4,4,5,0.2), 0 1.5px 0 rgba(6,6,7,0.05), 0 2px 0 rgba(4,4,5,0.05);
+    }
+    
+    .channel-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .channel-icon {
+      color: #b9bbbe;
+      font-weight: 600;
+      font-size: 20px;
+    }
+    
+    .channel-name {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .guild-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #b9bbbe;
+    }
+    
+    .guild-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+    
+    .messages-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background-color: #36393f;
+    }
+    
+    .message-group {
+      display: flex;
+      padding: 0.125rem 0;
+      margin-top: 1.0625rem;
+      position: relative;
+    }
+    
+    .message-group:hover {
+      background-color: rgba(4,4,5,0.07);
+    }
+    
+    .avatar-container {
+      width: 40px;
+      height: 40px;
+      margin-right: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      background-color: #5865f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+    
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    .message-content-container {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .message-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+    
+    .author-name {
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-right: 0.25rem;
+      cursor: pointer;
+    }
+    
+    .author-name:hover {
+      text-decoration: underline;
+    }
+    
+    .bot-tag {
+      background-color: #5865f2;
+      color: #ffffff;
+      font-size: 0.625rem;
+      font-weight: 500;
+      padding: 0.125rem 0.275rem;
+      border-radius: 3px;
+      margin-right: 0.25rem;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+    
+    .timestamp {
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-left: 0.25rem;
+    }
+    
+    .message-text {
+      color: #dcddde;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      font-size: 1rem;
+      line-height: 1.375rem;
+      user-select: text;
+    }
+    
+    .mention {
+      background-color: rgba(88, 101, 242, 0.3);
+      color: #dee0fc;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    
+    .mention:hover {
+      background-color: #5865f2;
+      color: #ffffff;
+    }
+    
+    .embed-container {
+      display: flex;
+      margin-top: 8px;
+      max-width: 520px;
+    }
+    
+    .embed {
+      display: flex;
+      background-color: #2f3136;
+      border-left: 4px solid #5865f2;
+      border-radius: 4px;
+      padding: 0.5rem 1rem 0.5rem 0.75rem;
+      max-width: 100%;
+    }
+    
+    .embed-content {
+      flex: 1;
+    }
+    
+    .embed-title {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    
+    .embed-description {
+      color: #dcddde;
+      font-size: 0.875rem;
+      line-height: 1.125rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .embed-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .embed-field {
+      min-width: 0;
+      font-size: 0.875rem;
+    }
+    
+    .embed-field-name {
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    
+    .embed-field-value {
+      color: #dcddde;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    
+    .embed-footer {
+      display: flex;
+      align-items: center;
+      margin-top: 8px;
+    }
+    
+    .embed-footer-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    
+    .embed-footer-text {
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .attachment {
+      margin-top: 8px;
+      max-width: 400px;
+    }
+    
+    .attachment img {
+      max-width: 100%;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .attachment-file {
+      background-color: #2f3136;
+      border: 1px solid #202225;
+      border-radius: 4px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    
+    .attachment-file:hover {
+      background-color: #292b2f;
+    }
+    
+    .file-icon {
+      font-size: 24px;
+    }
+    
+    .file-info {
+      flex: 1;
+    }
+    
+    .file-name {
+      color: #00aff4;
+      font-weight: 500;
+      font-size: 0.875rem;
+    }
+    
+    .file-size {
+      color: #b9bbbe;
+      font-size: 0.75rem;
+    }
+    
+    .footer-bar {
+      background-color: #202225;
+      padding: 16px;
+      text-align: center;
+      border-top: 1px solid #000080;
+    }
+    
+    .footer-text {
+      color: #72767d;
+      font-size: 0.75rem;
+    }
+    
+    .footer-link {
+      color: #00aff4;
+      text-decoration: none;
+    }
+    
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      height: 1px;
+      background-color: rgba(79, 84, 92, 0.48);
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .divider-text {
+      background-color: #36393f;
+      padding: 0 8px;
+      color: #72767d;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="discord-container">
+    <div class="header-bar">
+      <div class="channel-info">
+        <span class="channel-icon">#</span>
+        <span class="channel-name">🟠┃shazam-28</span>
+      </div>
+      <div class="guild-info">
+        <img src="https://cdn.discordapp.com/icons/1224416201984311346/a_243c65d396a0ce072462c881974b408c.gif" alt="Guild Icon" class="guild-icon">
+        <span>SILENT</span>
+      </div>
+    </div>
+    
+    <div class="messages-container">
+      <div class="divider">
+        <span class="divider-text">15 de dezembro de 2026 - 15 mensagens</span>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/1420148325214064680/a_1ea7725c02ff4a5ae8a31dbf3e9aabd8.gif" alt="Silent Assist">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">Silent Assist</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">18:38</span>
+          </div><div class="message-text"><span class="mention">@usuário</span> Bem-vindo(a)!</div>
+          <div class="embed-container">
+            <div class="embed" style="border-left-color: #000080;">
+              <div class="embed-content"><div class="embed-title">🎉 Bem-vindo(a) à Silent!</div><div class="embed-description">Olá &lt;@1132051046773039185&gt;, seja muito bem-vindo!
+
+Veja sua &lt;#1225737217687814245&gt; e onde iniciar a &lt;#1224444586382856225&gt;.
+
+**- Baú**
+Os itens que podem ser removidos do baú diariamente são:
+→ 🎒 | 6 mochilas
+→ 💦 | 5 meta
+→ 🪢 | 1 corda
+→ 🪧 | 1 placa
+→ 📱 | 1 celular
+→ 📻 | 1 rádio
+→ 🔑 | 2 lockpick
+→ 👚 | 1 roupa
+→ 🎭 | 1 máscara
+→ 🎟️ | 4 tickets de corrida
+→ 💰 | 100 papelzinho para venda
+→ 🚗 | 2 rastreadores
+→ 🔧 | 3 kit de reparo
+
+Lembre-se! Caso pegue mais itens que o permitido, será retirado da facção e banido da cidade por caixa 2.
+
+**- Obrigações:**
+→ Leia as &lt;#1224417002052128849&gt;.
+→ Estar sempre na rádio 69 (geral).
+→ Estar sempre com a roupa da fac: &lt;#1224500760209788958&gt;.
+→ Sempre que entrar ou sair do Q.G favor trancar o portão.
+→ Respeite todos os membros, somos uma família.
+
+⚔️ **Recrutado por:** &lt;@1545251354979868743&gt;
+
+💪 **Juntos somos mais fortes!**
+Boa sorte e bom jogo! 🚀
+
+---
+*Caso tenha dúvidas, entre em contato com seu recrutador ou a administração.*</div>
+            <div class="embed-footer">
+              <img src="https://cdn.discordapp.com/attachments/1420006918574968862/1420006966075592806/a_243c65d396a0ce072462c881974b408c.gif?ex=6b22740b&is=6b21228b&hm=47032e65ac3872a2fca5f54d008ea47f476cfcd50e6e2fc09b34e8926c251791&" class="embed-footer-icon">
+              <span class="embed-footer-text">Copyright © Silent - Exclusivo 👑</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #5865f2;">
+            <img src="https://cdn.discordapp.com/avatars/1132051046773039185/c64b88a68f5c8eb6eb0b30e43415c603.webp" alt="shazam_lindo">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">shazam_lindo</span>
+            
+            <span class="timestamp">23:54</span>
+          </div>
+            <div class="attachment">
+              <a href="https://cdn.discordapp.com/attachments/1582104454222712944/1582183980500000828/image.png?ex=6b227be8&is=6b212a68&hm=6923d4ade715eb36851f2723f6018060a6d42334cf5656af1e9fd56a1d5efa76&" target="_blank">
+                <img src="https://cdn.discordapp.com/attachments/1582104454222712944/1582183980500000828/image.png?ex=6b227be8&is=6b212a68&hm=6923d4ade715eb36851f2723f6018060a6d42334cf5656af1e9fd56a1d5efa76&" alt="image.png">
+              </a>
+            </div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">to com o farm ja</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">1k de smg e 500 de fuzil</div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/1420148325214064680/a_1ea7725c02ff4a5ae8a31dbf3e9aabd8.gif" alt="Silent Assist">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">Silent Assist</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">23:58</span>
+          </div>
+          <div class="embed-container">
+            <div class="embed" style="border-left-color: #000080;">
+              <div class="embed-content"><div class="embed-title">✅ FARM REGISTRADO</div><div class="embed-description">📅 **Data:** 14/12/2026 às 23:58</div><div class="embed-fields">
+              <div class="embed-field">
+                <div class="embed-field-name">📦 ENTREGA</div>
+                <div class="embed-field-value">&lt;:cartsmg:1434068510149181551&gt; **Cartucho SMG:** 500 unidades (1 farm)
+&lt;:cartfuz:1434068512720027698&gt; **Cartucho Fuzil:** 1000 unidades (2 farms)
+
+   **TOTAL:** 3 farms completos</div>
+              </div>
+              <div class="embed-field">
+                <div class="embed-field-name">&lt;:moneycash:1434251307782242454&gt; PAGAMENTO</div>
+                <div class="embed-field-value">• **Forma:** dinheiro
+• **Valor pago:** 0
+• **Farm pago até:** 16/12/2026</div>
+              </div>
+              <div class="embed-field">
+                <div class="embed-field-name">👔 REGISTRADO POR</div>
+                <div class="embed-field-value">BARBA MUSK (ID: 479)</div>
+              </div></div>
+            <div class="embed-footer">
+              <img src="https://cdn.discordapp.com/attachments/1420006918574968862/1420006966075592806/a_243c65d396a0ce072462c881974b408c.gif?ex=6b22740b&is=6b21228b&hm=47032e65ac3872a2fca5f54d008ea47f476cfcd50e6e2fc09b34e8926c251791&" class="embed-footer-icon">
+              <span class="embed-footer-text">Copyright © Silent - Exclusivo 👑</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">📸 **Comprovante de Pagamento:**</div>
+            <div class="attachment">
+              <a href="https://cdn.discordapp.com/attachments/1582104454222712944/1582184996632924190/FARM_DO_EVENTO.png?ex=6b227cda&is=6b212b5a&hm=44fe3983542eb498ad5676928d5cabef4afffc9000cb863a7bd2530565fde31f&" target="_blank">
+                <img src="https://cdn.discordapp.com/attachments/1582104454222712944/1582184996632924190/FARM_DO_EVENTO.png?ex=6b227cda&is=6b212b5a&hm=44fe3983542eb498ad5676928d5cabef4afffc9000cb863a7bd2530565fde31f&" alt="FARM_DO_EVENTO.png">
+              </a>
+            </div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/1420148325214064680/a_1ea7725c02ff4a5ae8a31dbf3e9aabd8.gif" alt="Silent Assist">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">Silent Assist</span>
+            <span class="bot-tag">BOT</span>
+            <span class="timestamp">00:13</span>
+          </div><div class="message-text"><span class="mention">@usuário</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span> <span class="mention">@cargo</span></div>
+          <div class="embed-container">
+            <div class="embed" style="border-left-color: #000080;">
+              <div class="embed-content"><div class="embed-title">🎯 Bem-vindo ao Teste Tático!</div><div class="embed-description">Olá! Bem-vindo ao seu ticket de Teste Tático.
+
+**📚 Antes de realizar o teste, estude os seguintes canais:**
+• &lt;#1236050478085832834&gt;
+• &lt;#1399224286576644290&gt;
+
+**⏰ Para agilizar o processo:**
+Informe qual turno e dias seriam melhores para você realizar o teste.
+
+Aguarde o contato de um Tático. Boa sorte! 🍀</div>
+            <div class="embed-footer">
+              <img src="https://cdn.discordapp.com/attachments/1430660158023012465/1452863374991032370/Post_instagram_horario_de_funcionamento_profissional_cinza.png?ex=6b22ac35&is=6b215ab5&hm=03b082173e32335848839e82e8b6af1c818925ece2878f0c01c10ed99ea33be5&" class="embed-footer-icon">
+              <span class="embed-footer-text">Copyright © Silent - Exclusivo 👑</span>
+            </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #5865f2;">
+            <img src="https://cdn.discordapp.com/avatars/1132051046773039185/c64b88a68f5c8eb6eb0b30e43415c603.webp" alt="shazam_lindo">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">shazam_lindo</span>
+            
+            <span class="timestamp">00:13</span>
+          </div><div class="message-text">Salve fml</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">Venho da tática do bombeiros (rota) tenho exclusivo pra pista e era uns dos responsáveis pelo xfac na staff</div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/972996114758373396/5d6a13de680db25059866cc53a5baeb5.webp" alt="zfurio">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">zfurio</span>
+            
+            <span class="timestamp">00:18</span>
+          </div><div class="message-text">slvv mano</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">para a gente avaliar sua gameplay e dar inicio ao teste tatico manda alguns clips ou hl seu na aba <span class="mention">#canal</span> para a avaliação</div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #5865f2;">
+            <img src="https://cdn.discordapp.com/avatars/1132051046773039185/c64b88a68f5c8eb6eb0b30e43415c603.webp" alt="shazam_lindo">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">shazam_lindo</span>
+            
+            <span class="timestamp">00:32</span>
+          </div><div class="message-text">blz</div>
+        </div>
+      </div>
+      <div class="message-group">
+        <div class="avatar-container">
+          <div class="avatar" style="background-color: #f23f43;">
+            <img src="https://cdn.discordapp.com/avatars/972996114758373396/5d6a13de680db25059866cc53a5baeb5.webp" alt="zfurio">
+          </div>
+        </div>
+        <div class="message-content-container">
+          <div class="message-header">
+            <span class="author-name">zfurio</span>
+            
+            <span class="timestamp">14:20</span>
+          </div><div class="message-text"><span class="mention">@usuário</span> opa mano dei uma olhada no seu clip la</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">agora falta fazer o teste de map</div>
+        </div>
+      </div>
+      <div class="message-group" style="margin-top: 0;">
+        <div class="avatar-container"></div>
+        <div class="message-content-container"><div class="message-text">quando conseguir fazer me da um toc</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bar">
+      <div class="footer-text">
+        Transcript gerado pelo Sistema de Teste Tático • 
+        <a href="https://discord.com" class="footer-link" target="_blank">Copyright © Silent - Exclusivo 👑</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
